@@ -404,15 +404,18 @@
                 Service = {
                   Type = "oneshot";
                   RemainAfterExit = true;
+                  RuntimeDirectory = "openclaw-provider-env";
+                  RuntimeDirectoryMode = "0700";
                   ExecStart = "${pkgs.writeShellScript "gen-provider-env" ''
                     export PATH="${lib.makeBinPath [ pkgs.coreutils ]}:$PATH"
-                    mkdir -p /tmp/openclaw
+                    rm -f /tmp/openclaw/provider-env
+                    umask 077
                     {
                       echo "OPENCLAW_GATEWAY_TOKEN=$(cat ${config.clan.core.vars.generators.openclaw-gateway-token.files.token.path})";
                       ${lib.concatMapStringsSep "\n" (name:
                         "echo \"${lib.toUpper name}_API_KEY=$(cat ${config.clan.core.vars.generators."openclaw-provider-${name}".files.api-key.path})\";"
                       ) providerNames}
-                    } > /tmp/openclaw/provider-env
+                    } > "$RUNTIME_DIRECTORY/env"
                   ''}";
                 };
                 Install.WantedBy = [ "default.target" ];
@@ -422,7 +425,7 @@
               systemd.user.services.openclaw-gateway = {
                 Unit.After = [ "openclaw-provider-env.service" ];
                 Unit.Requires = [ "openclaw-provider-env.service" ];
-                Service.EnvironmentFile = "/tmp/openclaw/provider-env";
+                Service.EnvironmentFile = "%t/openclaw-provider-env/env";
                 Service.StandardOutput = lib.mkForce "journal";
                 Service.StandardError = lib.mkForce "journal";
                 Install.WantedBy = [ "default.target" ];
@@ -538,7 +541,7 @@
             if [ -f "''$_tokenFile" ] && [ -e "''$_configFile" ]; then
               _token="$(${cat} "''$_tokenFile")"
               _tmpConfig="$(${mktemp})"
-              ${sed} "s|${tokenPlaceholder}|''$_token|g" "''$_configFile" > "''$_tmpConfig"
+              printf '%s\n' "s|${tokenPlaceholder}|''$_token|g" | ${sed} -f - "''$_configFile" > "''$_tmpConfig"
               ${rm} -f "''$_configFile"
               ${mv} "''$_tmpConfig" "''$_configFile"
             fi

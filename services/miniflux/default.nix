@@ -103,6 +103,8 @@
               serviceConfig.Type = "oneshot";
               serviceConfig.RemainAfterExit = true;
               script = ''
+                umask 077
+                rm -f /run/miniflux-db.env /run/miniflux-admin.env /run/miniflux-oidc.env
                 DB_PASSWORD=$(cat ${dbPasswordPath})
                 printf 'DATABASE_URL=user=miniflux password=%s host=10.0.0.1 port=5432 dbname=miniflux sslmode=disable\n' "$DB_PASSWORD" > /run/miniflux-db.env
                 printf 'ADMIN_USERNAME=admin\nADMIN_PASSWORD=%s\n' "$DB_PASSWORD" > /run/miniflux-admin.env
