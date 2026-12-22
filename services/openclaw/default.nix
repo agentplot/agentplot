@@ -541,7 +541,7 @@
             if [ -f "''$_tokenFile" ] && [ -e "''$_configFile" ]; then
               _token="$(${cat} "''$_tokenFile")"
               _tmpConfig="$(${mktemp})"
-              ${sed} "s|${tokenPlaceholder}|''$_token|g" "''$_configFile" > "''$_tmpConfig"
+              printf '%s\n' "s|${tokenPlaceholder}|''$_token|g" | ${sed} -f - "''$_configFile" > "''$_tmpConfig"
               ${rm} -f "''$_configFile"
               ${mv} "''$_tmpConfig" "''$_configFile"
             fi
