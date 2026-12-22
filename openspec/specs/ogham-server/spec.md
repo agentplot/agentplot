@@ -1,3 +1,9 @@
+## Purpose
+
+The ogham-mcp server role: a persistent agent memory server behind Caddy, with an external PostgreSQL database and a choice of embedding provider.
+
+## Requirements
+
 ### Requirement: clanService manifest
 The ogham-mcp service SHALL be a valid clanService with `_class = "clan.service"`, manifest name `ogham-mcp`, and category `Application`.
 

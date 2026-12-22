@@ -1,3 +1,9 @@
+## Purpose
+
+The subcog server role: a persistent agent memory server behind Caddy, with an external PostgreSQL database, an LLM provider and JWT authentication.
+
+## Requirements
+
 ### Requirement: clanService manifest
 The subcog service SHALL declare `_class = "clan.service"` with `manifest.name = "subcog"` and `manifest.description` describing it as a persistent memory system with hybrid search.
 
