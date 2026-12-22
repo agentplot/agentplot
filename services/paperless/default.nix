@@ -139,6 +139,8 @@
               };
               script =
                 ''
+                  umask 077
+                  rm -f /run/paperless.env
                   DB_PASSWORD=$(cat ${dbPasswordPath})
                   SECRET_KEY=$(cat ${secretKeyPath})
                   printf 'PAPERLESS_DBPASS=%s\nPAPERLESS_SECRET_KEY=%s\n' "$DB_PASSWORD" "$SECRET_KEY" > /run/paperless.env

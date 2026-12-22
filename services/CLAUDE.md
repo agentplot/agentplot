@@ -35,7 +35,7 @@ Roles partition a service into independently deployable concerns. Each role has:
 
 - **No local PostgreSQL** — server roles never define `services.postgresql`. Database provisioning happens on the host via `clan.core.postgresql` in the consuming inventory.
 - **DB host hardcoded** — services connect to `10.0.0.1:5432` (bridge gateway).
-- **DB passwords via env file** — use `clan.core.vars.generators` shared password + a root oneshot service that writes `/run/<service>.env`. Never put secrets in static `environment` blocks.
+- **DB passwords via env file** — use `clan.core.vars.generators` shared password + a root oneshot service that writes `/run/<service>.env`. The script runs `umask 077` and `rm -f` of the file before the write, never `chmod` after it. A user service keeps its env file in a `RuntimeDirectory`, never in `/tmp`. Never put secrets in static `environment` blocks.
 - **Caddy TLS** — all server roles reference `config.caddy-cloudflare.tls` from agentplot-kit (not a local copy).
 - **Overlay packages** — qmd and gno use `pkgs.llm-agents.qmd`/`pkgs.llm-agents.gno` via overlay, not flake inputs.
 - **State** — use `clan.core.state.<name>.folders` for persistent paths, not `services.borgbackup.jobs`.
