@@ -103,6 +103,8 @@
             systemd.services."podman-linkding" = {
               preStart = lib.mkBefore (
                 ''
+                  umask 077
+                  rm -f /run/linkding-db.env /run/linkding-oidc.env
                   DB_PASSWORD=$(cat ${dbPasswordPath})
                   printf 'LD_DB_PASSWORD=%s\n' "$DB_PASSWORD" > /run/linkding-db.env
                 ''

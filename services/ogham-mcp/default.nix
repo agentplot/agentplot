@@ -117,6 +117,8 @@
                   );
                 in
                 ''
+                  umask 077
+                  rm -f /run/ogham-mcp.env
                   DB_PASSWORD=$(cat ${dbPasswordPath})
                   {
                     printf 'DATABASE_URL=postgresql://ogham:%s@10.0.0.1/ogham\n' "$DB_PASSWORD"

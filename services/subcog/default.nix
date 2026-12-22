@@ -154,6 +154,8 @@
                   );
                 in
                 ''
+                  umask 077
+                  rm -f /run/subcog.env
                   DB_PASSWORD=$(cat ${dbPasswordPath})
                   JWT_SECRET=$(cat ${jwtSecretPath})
                   {
