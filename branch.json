@@ -1,0 +1,24 @@
+{
+  "schema": "sluice/branch@1",
+  "branch": "bolt/services-keep-their-secret-files-private",
+  "log": "sluice/log@1",
+  "base": "d7746185a6ee2a263105eb8151795305ed6b1ec4",
+  "verified": true,
+  "covered_by": {
+    "at": "d7746185a6ee2a263105eb8151795305ed6b1ec4",
+    "result": "passed",
+    "ran": 1,
+    "replayed": 0
+  },
+  "window": 4,
+  "next_place": 2,
+  "next_candidate": 2,
+  "candidates": [],
+  "landing": null,
+  "release": [],
+  "outbox": [],
+  "lead": "deneb",
+  "landed": "d7746185a6ee2a263105eb8151795305ed6b1ec4",
+  "made_from": "main",
+  "kept": "2026-12-22T05:38:11Z"
+}

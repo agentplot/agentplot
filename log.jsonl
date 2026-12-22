@@ -1,0 +1,15 @@
+{"schema":"sluice/log@1","at":"2026-12-22T05:34:05Z","event":"submitted","id":2,"head":"b2c0a625b1eac58fc32bb27a0aaf608604e49da7"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:34:06Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:34:10Z","event":"opened","combination":"f297220d67acb9ae2b545d383aa398f815525352","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T05:34:10Z","event":"testing","combination":"f297220d67acb9ae2b545d383aa398f815525352","submissions":[2],"place":""}
+{"schema":"sluice/log@1","at":"2026-12-22T05:37:53Z","event":"claimed","combination":"f297220d67acb9ae2b545d383aa398f815525352","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:37:53Z","event":"testing","combination":"f297220d67acb9ae2b545d383aa398f815525352","submissions":[2],"place":"sluice/try/bolt/services-keep-their-secret-files-private/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:37:55Z","event":"running","combination":"f297220d67acb9ae2b545d383aa398f815525352","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:01Z","event":"ran","combination":"f297220d67acb9ae2b545d383aa398f815525352","task":"nix flake check","hash":"f297220d67acb9ae2b545d383aa398f815525352","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:01Z","event":"ended","combination":"f297220d67acb9ae2b545d383aa398f815525352","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:01Z","event":"result","combination":"f297220d67acb9ae2b545d383aa398f815525352","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:01Z","event":"landing","ids":[2],"from":"736be4ee00a4e4a2384ba98f24b16dfcfc74e93b","to":"d7746185a6ee2a263105eb8151795305ed6b1ec4"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:06Z","event":"released","place":"sluice/try/bolt/services-keep-their-secret-files-private/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:06Z","event":"closed","combination":"f297220d67acb9ae2b545d383aa398f815525352","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:09Z","event":"landed","ids":[2],"to":"d7746185a6ee2a263105eb8151795305ed6b1ec4"}
+{"schema":"sluice/log@1","at":"2026-12-22T05:38:11Z","event":"pending","id":2,"notification":"2:landed","why":"no session recorded"}
