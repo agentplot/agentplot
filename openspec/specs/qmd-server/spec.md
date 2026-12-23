@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+The qmd server role: a document search server that runs as a systemd service behind Caddy, with declared collections, persistent data and backup.
+
+## Requirements
 
 ### Requirement: qmd systemd service
 The server role SHALL deploy a systemd service running qmd in Streamable HTTP mode. The service SHALL use `pkgs.llm-agents.qmd` from the llm-agents.nix overlay (not a dedicated flake input) with `--transport http --port <configured-port>` arguments. The service SHALL run as a dedicated system user.
@@ -17,11 +21,6 @@ The server role interface SHALL expose the following options:
 - `port`: `lib.types.port` with default `8423` — HTTP listen port for qmd
 - `collections`: `lib.types.attrsOf collectionSubmodule` — named document collections to index
 
-Each collection submodule SHALL have:
-- `path`: `lib.types.str` — root directory path containing documents
-- `pattern`: `lib.types.str` with default `"**/*.md"` — glob pattern for files to index
-- `exclude`: `lib.types.listOf lib.types.str` with default `[]` — glob patterns to exclude
-
 #### Scenario: Minimal server configuration
 - **WHEN** a server role is configured with `domain = "qmd.swancloud.net"` and one collection
 - **THEN** the service starts with default port 8423 and indexes the specified collection
@@ -29,6 +28,16 @@ Each collection submodule SHALL have:
 #### Scenario: Custom port and multiple collections
 - **WHEN** a server role is configured with a custom port and multiple collections with different patterns
 - **THEN** the service starts on the custom port and indexes all specified collections
+
+### Requirement: Collection submodule options
+Each collection submodule SHALL have:
+- `path`: `lib.types.str` — root directory path containing documents
+- `pattern`: `lib.types.str` with default `"**/*.md"` — glob pattern for files to index
+- `exclude`: `lib.types.listOf lib.types.str` with default `[]` — glob patterns to exclude
+
+#### Scenario: Collection with only a path
+- **WHEN** a collection sets only `path`
+- **THEN** its `pattern` SHALL default to `"**/*.md"` and its `exclude` SHALL default to `[]`
 
 ### Requirement: Collection configuration generation
 The server role SHALL generate qmd's configuration from the declarative `collections` interface options. The generated config SHALL map each named collection to its path, pattern, and exclude settings.

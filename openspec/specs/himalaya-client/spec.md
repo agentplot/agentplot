@@ -25,21 +25,29 @@ The himalaya client role SHALL declare `capabilities.cli` with the himalaya emai
 ### Requirement: Himalaya client bundles email-management skill
 The himalaya client role SHALL declare `capabilities.skills` with an email-management SKILL.md describing email operations: inbox triage, folder management, search, compose, reply, and workflow automation via himalaya CLI.
 
+#### Scenario: Skill describes email operations
+- **WHEN** the himalaya client role is defined
+- **THEN** `capabilities.skills` SHALL contain an email-management SKILL.md that describes inbox triage, folder management, search, compose, reply, and workflow automation via himalaya CLI
+
 ### Requirement: Himalaya client exposes multi-account email configuration
-The himalaya client role SHALL expose `extraClientOptions` with an `accounts` attrset matching the interface from `__mac-nix/modules/home/loomos/email-accounts.nix`. Each account includes:
-- `email` (string) — email address
-- `displayName` (string) — display name for outgoing mail
-- `default` (bool) — whether this is the default account
-- `backend.type` (string, default "imap") — backend type
-- `backend.host` (string) — IMAP server hostname
-- `backend.port` (port) — IMAP server port
-- `backend.login` (string) — IMAP login username
-- `backend.passwordKey` (string) — secretspec key name for IMAP password
-- `smtp.host` (string) — SMTP server hostname
-- `smtp.port` (port) — SMTP server port
-- `smtp.login` (string) — SMTP login username
-- `smtp.encryption` (enum: tls, start-tls, none, or null) — SMTP encryption type
-- `smtp.passwordKey` (string) — secretspec key name for SMTP password
+The himalaya client role SHALL expose `extraClientOptions` with an `accounts` attrset matching the interface from `__mac-nix/modules/home/loomos/email-accounts.nix`. Each account includes the fields that the scenario "Account fields" lists.
+
+#### Scenario: Account fields
+- **WHEN** a himalaya client defines an account in `accounts`
+- **THEN** the account includes:
+  - `email` (string) — email address
+  - `displayName` (string) — display name for outgoing mail
+  - `default` (bool) — whether this is the default account
+  - `backend.type` (string, default "imap") — backend type
+  - `backend.host` (string) — IMAP server hostname
+  - `backend.port` (port) — IMAP server port
+  - `backend.login` (string) — IMAP login username
+  - `backend.passwordKey` (string) — secretspec key name for IMAP password
+  - `smtp.host` (string) — SMTP server hostname
+  - `smtp.port` (port) — SMTP server port
+  - `smtp.login` (string) — SMTP login username
+  - `smtp.encryption` (enum: tls, start-tls, none, or null) — SMTP encryption type
+  - `smtp.passwordKey` (string) — secretspec key name for SMTP password
 
 #### Scenario: Multiple accounts configured
 - **WHEN** a himalaya client defines accounts for icloud and zoho
@@ -51,3 +59,7 @@ The himalaya client role SHALL expose `extraClientOptions` with an `accounts` at
 
 ### Requirement: Himalaya config generation matches __mac-nix pattern
 The perInstance HM module SHALL generate `~/.config/himalaya/config.toml` with TOML account blocks matching the pattern from `__mac-nix/modules/home/loomos/himalaya.nix`. Authentication SHALL use `backend.auth.cmd` pointing to a secretspec get wrapper.
+
+#### Scenario: Config file generated for an account
+- **WHEN** a himalaya client defines an account
+- **THEN** the perInstance HM module SHALL generate `~/.config/himalaya/config.toml` with a TOML block for that account, whose `backend.auth.cmd` points to a secretspec get wrapper

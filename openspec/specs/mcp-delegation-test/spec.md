@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+The Nix evaluation test of MCP delegation, and the configuration that it expects for one client, several clients and named profiles.
+
+## Requirements
 
 ### Requirement: Single-client MCP delegation generates correct config
 When a single client has `claude-code.mcp.enabled = true`, the generated HM module SHALL include a `programs.claude-code.mcpServers` entry keyed by the client's `name`, with `command` pointing to the per-client CLI wrapper and `args` containing `["mcp"]`.

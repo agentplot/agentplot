@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+The MCP server in linkding-cli: a stdio server that gives agents the linkding API operations as MCP tools.
+
+## Requirements
 
 ### Requirement: MCP subcommand in linkding-cli
 The linkding-cli wrapper SHALL intercept the `mcp` argument and launch an MCP stdio server instead of dispatching to restish. The MCP server SHALL expose linkding API operations as MCP tools using the bundled `openapi.json` spec.
