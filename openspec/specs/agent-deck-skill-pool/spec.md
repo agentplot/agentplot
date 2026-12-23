@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+The agent-deck skill pool: the option that declares skill directories for the pool, and how `mkClientTooling` fills it from a client's skills.
+
+## Requirements
 
 ### Requirement: nix-agent-deck HM module declares skillSources option
 The `programs.agent-deck` HM module SHALL expose a `skillSources` option of type `attrsOf path` that declares skill directories to populate in `~/.agent-deck/skills/pool/`.

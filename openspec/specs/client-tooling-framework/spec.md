@@ -1,3 +1,9 @@
+## Purpose
+
+The `mkClientTooling` function of agentplot-kit: it generates a service's complete client role, its interface and its Home Manager delegation, from the capabilities that the service declares.
+
+## Requirements
+
 ### Requirement: mkClientTooling generates complete client role from capabilities
 The `agentplot-kit.lib.mkClientTooling` function SHALL accept a capabilities attrset and return `{ interface; perInstance; }` that can be directly assigned to a clanService's `roles.client`. This SHALL work for client-only services (no server role in the same clanService).
 

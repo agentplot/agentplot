@@ -1,3 +1,9 @@
+## Purpose
+
+The substitution of a client's name into the skill generated for it, so that each client's skill carries its own identity.
+
+## Requirements
+
 ### Requirement: Skill frontmatter name matches client identity
 The `clientSkill` derivation in `mkClientConfig` SHALL produce a SKILL.md where the frontmatter `name:` field equals the client's `cliName` value.
 

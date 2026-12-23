@@ -53,3 +53,7 @@ The obsidian client role SHALL expose `syncthing.enable` (bool, default true) an
 
 ### Requirement: Obsidian client exposes vault paths for consumer backup integration
 The obsidian client role SHALL expose vault paths via `extraClientOptions` so that consumers can include them in their backup strategy (e.g., borgbackup include paths). Agentplot does not generate backup configuration; it only provides the paths.
+
+#### Scenario: Consumer reads vault paths for backup
+- **WHEN** a consumer includes an obsidian client's vaults in its backup strategy
+- **THEN** the interface SHALL expose the vault paths to it, and Agentplot does not generate backup configuration
