@@ -33,3 +33,7 @@ The evernote-convert skill SHALL document the following environment variables fo
 - `ENEX_PROJECT_DIR` — optional project-specific export directory
 
 These variables allow the same skill to work on any machine without modification.
+
+#### Scenario: Skill documents its path variables
+- **WHEN** the evernote-convert skill is loaded
+- **THEN** the skill SHALL document `ENEX_INBOX_DIR`, `ENEX_ARCHIVE_DIR` and `ENEX_PROJECT_DIR` for path configuration, with sensible defaults

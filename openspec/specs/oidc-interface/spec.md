@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+The shared OIDC module: one option namespace where services declare their OIDC clients, with endpoint URLs derived for Kanidm or given explicitly, and client secrets held in clan vars.
+
+## Requirements
 
 ### Requirement: OIDC client configuration namespace
 The system SHALL provide a NixOS option namespace `agentplot.oidc.clients.<name>` where each entry is a submodule representing an OIDC client registration for a service.

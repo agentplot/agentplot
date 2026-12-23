@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+The README of each service directory: what it tells a user who wants to add the service to a Clan inventory.
+
+## Requirements
 
 ### Requirement: Each service directory contains a user-focused README
 Every directory under `services/` that defines a clanService SHALL contain a `README.md` with: a description of what the service does, a link to the upstream project, an overview of roles (server and client), the client capabilities (which agent targets are available), an example inventory configuration snippet, and a reference of key options.

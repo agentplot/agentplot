@@ -1,3 +1,9 @@
+## Purpose
+
+The gno server role: a document search engine that runs as a native systemd service behind Caddy, with declared collections and backup.
+
+## Requirements
+
 ### Requirement: clanService definition with server role
 The gno clanService SHALL be defined in `services/gno/default.nix` with `_class = "clan.service"`, `manifest.name = "gno"`, and a `roles.server` entry. The server role description SHALL indicate it deploys the gno document search engine as a native systemd service with Caddy reverse proxy.
 

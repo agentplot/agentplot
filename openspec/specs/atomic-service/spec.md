@@ -1,7 +1,8 @@
 # atomic-service Specification
 
 ## Purpose
-TBD - created by archiving change atomic-agentplot-service. Update Purpose after archive.
+The Atomic service: a personal knowledge base server that runs as an OCI container behind Caddy, with a provisioned bearer token and backup, and a client role that gives agents its MCP endpoint.
+
 ## Requirements
 ### Requirement: OCI container deployment
 The Atomic service module SHALL deploy the Atomic server as an OCI container using the all-in-one `ghcr.io/kenforthewin/atomic` image (bundled server + web UI). The container MUST mount `/persist/atomic` as `/data` inside the container (the image's default data directory) and MUST publish the container's internal HTTP listener on the host via the configurable `port` option.
