@@ -1,0 +1,24 @@
+{
+  "schema": "sluice/branch@1",
+  "branch": "bolt/agentplots-merges-check-its-specs",
+  "log": "sluice/log@1",
+  "base": "cd07d99201294569c69d5dbfe4f3052cc30a1a31",
+  "verified": true,
+  "covered_by": {
+    "at": "cd07d99201294569c69d5dbfe4f3052cc30a1a31",
+    "result": "passed",
+    "ran": 1,
+    "replayed": 0
+  },
+  "window": 4,
+  "next_place": 2,
+  "next_candidate": 2,
+  "candidates": [],
+  "landing": null,
+  "release": [],
+  "outbox": [],
+  "lead": "deneb",
+  "landed": "cd07d99201294569c69d5dbfe4f3052cc30a1a31",
+  "made_from": "main",
+  "kept": "2026-12-23T03:08:34Z"
+}

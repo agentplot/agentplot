@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 4,
+  "branch": "bolt/agentplots-merges-check-its-specs",
+  "head": "feac727a72e7f3ef9ab9c6a07b5c4d8919b8841c",
+  "from": {
+    "agent": "chore/agentplots-specs-are-well-formed",
+    "worktree": "chore/agentplots-specs-are-well-formed",
+    "path": "/Users/chuck/.local/share/flume/places/31ee4907a9d8/chore--agentplots-specs-are-well-formed",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-23T03:07:55Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "0795b51c8a6fe27446411ff80ccd39694ef834d0",
+    "on": "90300a5aa1214e1d9f5f9349af02f5d705b5a5b6",
+    "submissions": [
+      4
+    ]
+  },
+  "result": "passed",
+  "landed_as": "cd07d99201294569c69d5dbfe4f3052cc30a1a31",
+  "drive": "5e760e8b-ab71-894e-8438-e88047fa9b27",
+  "under_test_ms": 27000,
+  "span": "00-59731559b5e9c79a98c0477a47b30431-a8432662ad45c596-01"
+}
