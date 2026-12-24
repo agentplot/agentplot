@@ -9,11 +9,11 @@ When a service has `capabilities.skills` and a client enables `agent-skills.enab
 
 #### Scenario: Service with skill and CLI capabilities
 - **WHEN** a service declares both `capabilities.skills` and `capabilities.cli` and a client enables `agent-skills.enabled`
-- **THEN** `programs.agent-skills.skills.explicit.${clientName}` SHALL include the CLI wrapper package and transform function
+- **THEN** `programs.agent-skills.skills.explicit.${serviceName}-${name}` SHALL include the CLI wrapper package and transform function
 
 #### Scenario: Service with skill but no CLI
 - **WHEN** a service declares `capabilities.skills` but `capabilities.cli = null` and a client enables `agent-skills.enabled`
-- **THEN** `programs.agent-skills.skills.explicit.${clientName}` SHALL include transform but no packages
+- **THEN** `programs.agent-skills.skills.explicit.${serviceName}-${name}` SHALL include transform but no packages
 
 ### Requirement: agent-skills extended to all services with skill capability
 All services that declare `capabilities.skills` SHALL expose the `agent-skills.enabled` option, not just linkding.
