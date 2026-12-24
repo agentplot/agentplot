@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 6,
+  "branch": "main",
+  "head": "f22a4507e9bf4c733f2e6b89deaf87a587fe1e67",
+  "from": {
+    "agent": "agentplot-design",
+    "worktree": "pull/31",
+    "head": "design/linkding-and-delegation-specs"
+  },
+  "submitted": "2026-12-24T22:07:33Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "ba15ba41b4b61af7f26ffea00246cdc03fc166db",
+    "on": "2d562fa813fa9fd6ff2537ebe3516047646f4892",
+    "submissions": [
+      6
+    ]
+  },
+  "result": "passed",
+  "landed_as": "40c2bb6d48413158a2b15a5cbd55a707e4977bd8",
+  "subject": "design/linkding-and-delegation-specs",
+  "under_test_ms": 38000,
+  "span": "00-950907823bd774bccd62845b35e72e8e-6407bcb8ad21f688-01"
+}

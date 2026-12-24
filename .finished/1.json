@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 1,
+  "branch": "main",
+  "head": "27134961019a83e91adce4c75f4e5f818c9dc915",
+  "from": {
+    "agent": "agentplot-design",
+    "worktree": "pull/28",
+    "head": "design/specs-live-with-their-code"
+  },
+  "submitted": "2026-12-22T04:35:58Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "8d5a15545a5a783f39d9285007e95c23e074659b",
+    "on": "124c7df5ece196a24c141f5d1924a5569498953b",
+    "submissions": [
+      1
+    ]
+  },
+  "result": "passed",
+  "landed_as": "736be4ee00a4e4a2384ba98f24b16dfcfc74e93b",
+  "subject": "design/specs-live-with-their-code",
+  "under_test_ms": 82000,
+  "span": "00-4d6fcd722fb0d180bbe981b468d04df2-bf0d761993be813f-01"
+}

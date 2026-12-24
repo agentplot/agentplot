@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 5,
+  "branch": "main",
+  "head": "cd07d99201294569c69d5dbfe4f3052cc30a1a31",
+  "from": {
+    "agent": "bolt/agentplots-merges-check-its-specs",
+    "worktree": "pull/30",
+    "head": "bolt/agentplots-merges-check-its-specs"
+  },
+  "submitted": "2026-12-23T03:10:26Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "ee44b36543c0065107191043efcc895fe2bd0cbe",
+    "on": "90300a5aa1214e1d9f5f9349af02f5d705b5a5b6",
+    "submissions": [
+      5
+    ]
+  },
+  "result": "passed",
+  "landed_as": "2d562fa813fa9fd6ff2537ebe3516047646f4892",
+  "subject": "bolt/agentplots-merges-check-its-specs",
+  "under_test_ms": 562000,
+  "span": "00-7a44db574f5d1df56f57f740fea8fd99-b49a59823e461745-01"
+}
